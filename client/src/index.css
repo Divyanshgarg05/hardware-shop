@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Karla:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  font-family: 'Karla', sans-serif;
+  color: #2d2118;
+  background: #f3e6cf;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --walnut: #3e2415;
+  --teak: #8b5a2b;
+  --pine: #d9b382;
+  --sawdust: #f3e6cf;
+  --brass: #c8922e;
+  --green: #2f4f3a;
+  --ink: #2d2118;
+  --muted: #715f4e;
+  --paper: #fffaf1;
+  --line: #dfc9a8;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+body, button, input, select, textarea { font-family: 'Karla', sans-serif; }
+button, input, select, textarea { font-size: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { color: var(--walnut); }
+h1, h2 { font-family: 'Alfa Slab One', Georgia, serif; font-weight: 400; }
+::selection { color: #fffaf1; background: var(--teak); }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
