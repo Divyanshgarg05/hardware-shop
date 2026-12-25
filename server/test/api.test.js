@@ -162,6 +162,7 @@ async function startApi() {
     getJwtSecret: () => jwtSecret
   });
   const app = express();
+  app.set('trust proxy', 1);
   app.use(helmet());
   app.use(express.json());
   app.use(cookieParser());
@@ -293,11 +294,24 @@ test('login rejects invalid input and rate-limits attempts', async () => {
     for (let attempt = 0; attempt < 11; attempt += 1) {
       lastResponse = await fetch(`${api.baseUrl}/api/auth/login`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: {
+          'content-type': 'application/json',
+          'x-forwarded-for': '198.51.100.10'
+        },
         body: JSON.stringify({ email: 'unknown@example.test', password: 'wrong' })
       });
     }
     assert.equal(lastResponse.status, 429);
+
+    const separateClient = await fetch(`${api.baseUrl}/api/auth/login`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-forwarded-for': '198.51.100.11'
+      },
+      body: JSON.stringify({ email: 'unknown@example.test', password: 'wrong' })
+    });
+    assert.equal(separateClient.status, 401);
   } finally {
     await api.close();
   }
